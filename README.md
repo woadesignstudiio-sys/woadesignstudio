@@ -3,6 +3,15 @@
 **WoA (World of Architecture) Studio Architectures** — *Driven by passion, designed with art & built with craft.*  
 Official web application for WoA Studio Architectures (Palakkad, Kerala), showcasing architectural, structural, interior fitout, turnkey construction, and project management services alongside an interactive 3D daylight study.
 
+## About WoA Studio Architectures
+
+WoA (World of Architecture) Studio Architectures provides complete end-to-end solutions for residential, commercial, and corporate construction projects. From concept to completion, our young and energetic team works closely with contractors, specialist vendors, and construction stakeholders to turn every client vision into reality with art and craft.
+
+- **Founder**: Shafeek Jamal
+- **Location**: Second Floor, Kottayil Building, Opposite Palghat Poly Clinic Hospital, Kalmanadapam, Palakkad, Kerala 678013
+- **Phone / WhatsApp**: `+91 7012795966`
+- **Email**: `woadesignstudiio@gmail.com`
+
 ## Key Features & Sections
 
 - **Editorial Preloader & Navigation** ([`Preloader.tsx`](src/components/Preloader.tsx), [`Header.tsx`](src/components/Header.tsx)) — Branded loading screen with progress indicator, WoA Studio logo, responsive navigation, and quick consultation modal.
