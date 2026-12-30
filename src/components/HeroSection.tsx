@@ -38,37 +38,37 @@ export const HeroSection: React.FC = () => {
       <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-10">
         {/* Top Editorial Grid: Left Intro + Center Staggered Display + Right Metrics */}
         <div className="relative grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
-          {/* Left Column: Pill + Intro Copy */}
+          {/* Left Column: Pill + Intro Copy (centered on mobile, left-aligned on md+) */}
           <div
-            className="order-2 flex flex-col items-start md:order-1 md:col-span-3 md:pt-24 lg:pt-28 will-change-transform"
+            className="order-2 flex flex-col items-center text-center md:order-1 md:col-span-3 md:items-start md:pt-24 md:text-left lg:pt-28 will-change-transform"
             style={{ transform: `translate3d(0, -${sideOffset}px, 0)` }}
           >
             <span className="font-mono-util mb-4 inline-block rounded-full border border-[#111111]/45 px-3.5 py-1.5 text-[10px] uppercase text-[#111111]">
               {siteConfig.hero.pill}
             </span>
-            <p className="font-mono-util max-w-[270px] text-[10px] leading-[1.65] uppercase text-[#111111]/85">
+            <p className="font-mono-util max-w-[300px] text-[10px] leading-[1.65] uppercase text-[#111111]/85 md:max-w-[270px]">
               {siteConfig.hero.intro}
             </p>
           </div>
 
-          {/* Center Column: Staggered Oversized WOA STUDIO */}
+          {/* Center Column: Staggered Oversized WOA STUDIO (centered on mobile, staggered on md+) */}
           <div
-            className="order-1 relative z-10 select-none md:order-2 md:col-span-7 will-change-transform"
+            className="order-1 relative z-10 select-none text-center md:order-2 md:col-span-7 md:text-left will-change-transform"
             style={{ transform: `translate3d(0, -${titleOffset}px, 0)` }}
           >
             <h1 className="font-light tracking-[-0.04em] text-[#141414] leading-[0.86]">
               <span className="block text-[clamp(3.6rem,10.2vw,9.2rem)]">
                 {siteConfig.brand.shortLines[0]}
               </span>
-              <span className="block pl-[14%] text-[clamp(3.6rem,10.2vw,9.2rem)] sm:pl-[19%]">
+              <span className="block text-[clamp(3.6rem,10.2vw,9.2rem)] md:pl-[19%]">
                 {siteConfig.brand.shortLines[1]}
               </span>
             </h1>
           </div>
 
-          {/* Right Column: Concept Statistics */}
+          {/* Right Column: Concept Statistics (centered row on mobile, right-aligned stack on md+) */}
           <div
-            className="order-3 flex flex-row justify-between gap-4 md:col-span-2 md:flex-col md:items-end md:gap-6 md:pt-1 md:text-right will-change-transform"
+            className="order-3 flex flex-row justify-center gap-6 text-center md:col-span-2 md:flex-col md:items-end md:gap-6 md:pt-1 md:text-right will-change-transform"
             style={{ transform: `translate3d(0, -${sideOffset}px, 0)` }}
           >
             {siteConfig.hero.metrics.map((metric) => (
