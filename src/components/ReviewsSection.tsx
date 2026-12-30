@@ -1,33 +1,48 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Star } from 'lucide-react';
 import { siteConfig } from '../config/siteConfig';
 
 export const ReviewsSection: React.FC = () => {
   const items = siteConfig.reviews.highlights;
-  const pageSize = 3;
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth < 768 : false
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const update = () => setIsMobile(mq.matches);
+    update();
+    mq.addEventListener('change', update);
+    return () => mq.removeEventListener('change', update);
+  }, []);
+
+  const pageSize = isMobile ? 1 : 3;
   const totalPages = Math.ceil(items.length / pageSize);
   const [page, setPage] = useState(0);
 
-  const prevPage = () => setPage((p) => (p - 1 + totalPages) % totalPages);
-  const nextPage = () => setPage((p) => (p + 1) % totalPages);
+  // Clamp page if viewport switches between mobile and desktop
+  const safePage = Math.min(page, totalPages - 1);
 
-  const visibleItems = items.slice(page * pageSize, page * pageSize + pageSize);
+  const prevPage = () => setPage((safePage - 1 + totalPages) % totalPages);
+  const nextPage = () => setPage((safePage + 1) % totalPages);
+
+  const visibleItems = items.slice(safePage * pageSize, safePage * pageSize + pageSize);
 
   return (
     <section
       id="reviews"
-      className="border-t border-black/8 bg-white py-20 sm:py-28 lg:py-32"
+      className="border-t border-black/8 bg-white py-16 sm:py-24 lg:py-32"
       aria-label="Google Business Profile & Latest Client Reviews"
     >
       <div className="mx-auto max-w-[1600px] px-4 sm:px-8 lg:px-10">
         {/* Header Row */}
-        <div className="mb-12 flex flex-col justify-between gap-8 lg:mb-16 lg:flex-row lg:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 lg:mb-16 lg:flex-row lg:items-end">
           <div>
             <span className="font-mono-util mb-4 inline-flex items-center gap-2 rounded-full border border-[#111111]/35 px-3.5 py-1.5 text-[10px] uppercase text-[#111111]">
               <GoogleMark />
               <span>{siteConfig.reviews.eyebrow}</span>
             </span>
-            <h2 className="text-[clamp(2.5rem,5.2vw,4.75rem)] font-light leading-[0.95] tracking-[-0.03em] text-[#111111] uppercase">
+            <h2 className="text-[clamp(2.2rem,5.2vw,4.75rem)] font-light leading-[0.95] tracking-[-0.03em] text-[#111111] uppercase">
               <span className="block">{siteConfig.reviews.headingLines[0]}</span>
               <span className="block">{siteConfig.reviews.headingLines[1]}</span>
             </h2>
@@ -37,12 +52,12 @@ export const ReviewsSection: React.FC = () => {
             <p className="font-mono-util max-w-[420px] text-[10.5px] leading-[1.65] uppercase text-[#6e6e73]">
               {siteConfig.reviews.subcopy}
             </p>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex w-full flex-col gap-2.5 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center sm:gap-3">
               <a
                 href={siteConfig.reviews.googleProfileUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 font-mono-util text-[10px] uppercase text-white transition-colors hover:bg-[#146C43]"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#111111] px-5 py-2.5 font-mono-util text-[10px] uppercase text-white transition-colors hover:bg-[#146C43] sm:w-auto"
               >
                 <span>READ LATEST ON GOOGLE</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -51,7 +66,7 @@ export const ReviewsSection: React.FC = () => {
                 href={siteConfig.reviews.googleProfileUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[#111111]/40 px-5 py-2.5 font-mono-util text-[10px] uppercase text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#111111]/40 px-5 py-2.5 font-mono-util text-[10px] uppercase text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white sm:w-auto"
               >
                 <span>LEAVE A REVIEW</span>
                 <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -61,11 +76,13 @@ export const ReviewsSection: React.FC = () => {
         </div>
 
         {/* Carousel Controls */}
-        <div className="mb-6 flex items-center justify-between">
+        <div className="mb-5 flex items-center justify-between gap-4">
           <div className="font-mono-util text-[10px] uppercase text-[#6e6e73]">
-            SHOWING {String(page * pageSize + 1).padStart(2, '0')}–
-            {String(Math.min((page + 1) * pageSize, items.length)).padStart(2, '0')} OF{' '}
-            {String(items.length).padStart(2, '0')} REVIEWS
+            SHOWING {String(safePage * pageSize + 1).padStart(2, '0')}
+            {pageSize > 1
+              ? `–${String(Math.min((safePage + 1) * pageSize, items.length)).padStart(2, '0')}`
+              : ''}{' '}
+            OF {String(items.length).padStart(2, '0')} REVIEWS
           </div>
 
           <div className="flex items-center gap-2">
@@ -88,15 +105,15 @@ export const ReviewsSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 3 Visible Review Cards */}
+        {/* Review Cards (1 per slide on mobile, 3 per slide on md+) */}
         <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
           {visibleItems.map((item) => (
             <article
               key={item.id}
-              className="flex flex-col justify-between rounded-3xl border border-black/10 bg-[#fafafa] p-6 transition-colors hover:border-black/25 sm:p-7"
+              className="flex min-h-[210px] flex-col justify-between rounded-3xl border border-black/10 bg-[#fafafa] p-5 transition-colors hover:border-black/25 sm:p-7"
             >
               <div>
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
                   <span className="font-mono-util text-[9.5px] uppercase text-[#146C43]">
                     {item.tag}
                   </span>
@@ -107,12 +124,12 @@ export const ReviewsSection: React.FC = () => {
                   </div>
                 </div>
 
-                <p className="mt-5 text-sm leading-relaxed text-[#27272a]">
+                <p className="mt-4 text-sm leading-relaxed text-[#27272a]">
                   “{item.quote}”
                 </p>
               </div>
 
-              <div className="mt-6 flex items-end justify-between border-t border-black/8 pt-4">
+              <div className="mt-6 flex items-end justify-between gap-2 border-t border-black/8 pt-4">
                 <div>
                   <div className="font-mono-util text-[10px] uppercase text-[#111111]">
                     {item.author}
@@ -121,7 +138,7 @@ export const ReviewsSection: React.FC = () => {
                     {item.projectType}
                   </div>
                 </div>
-                <span className="font-mono-util text-[9px] uppercase text-[#6e6e73]">
+                <span className="font-mono-util shrink-0 text-[9px] uppercase text-[#6e6e73]">
                   {item.date}
                 </span>
               </div>

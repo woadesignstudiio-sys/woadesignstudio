@@ -93,7 +93,7 @@ export const SunStudy3DSection: React.FC = () => {
       aria-label="Interactive 3D Architectural Sun Study"
     >
       <div
-        className={`sticky top-0 h-screen w-full overflow-hidden transition-colors duration-300 ${
+        className={`sticky top-0 h-[100svh] w-full overflow-hidden transition-colors duration-300 ${
           isNight ? 'bg-[#131316] text-white' : 'bg-[#fafafa] text-[#111111]'
         }`}
       >
@@ -168,8 +168,8 @@ export const SunStudy3DSection: React.FC = () => {
           </div>
 
           {/* Bottom Row: Oversized Stage Word Left + Coordinates Right */}
-          <div className="flex items-end justify-between">
-            <div className="text-[clamp(3.2rem,8.5vw,7.5rem)] font-light leading-[0.85] tracking-[-0.04em] uppercase">
+          <div className="flex items-end justify-between gap-4 pb-12 sm:pb-0">
+            <div className="text-[clamp(2.5rem,10vw,7.5rem)] font-light leading-[0.85] tracking-[-0.04em] uppercase">
               {stageWord}
             </div>
 

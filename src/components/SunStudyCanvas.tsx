@@ -337,15 +337,20 @@ export const SunStudyCanvas: React.FC<SunStudyCanvasProps> = ({
     const dimLines = new THREE.LineSegments(dimGeo, dimMat);
     scene.add(dimLines);
 
-    // Handle Resize
+    // Handle Resize + Responsive Aspect Framing
+    let currentAspect = (container.clientWidth || 1) / (container.clientHeight || 1);
     const handleResize = () => {
       if (!container) return;
-      const w = container.clientWidth;
-      const h = container.clientHeight;
-      camera.aspect = w / h;
+      const w = container.clientWidth || 1;
+      const h = container.clientHeight || 1;
+      currentAspect = w / h;
+      camera.aspect = currentAspect;
+      // Widen FOV slightly on narrow portrait screens so the full house fits cleanly
+      camera.fov = currentAspect < 1 ? lerp(48, 36, Math.max(0, currentAspect)) : 36;
       camera.updateProjectionMatrix();
       renderer.setSize(w, h);
     };
+    handleResize();
     window.addEventListener('resize', handleResize);
 
     // Animation Loop (suspended when offscreen, with smooth exponential damping)
@@ -412,7 +417,9 @@ export const SunStudyCanvas: React.FC<SunStudyCanvasProps> = ({
         lookY = lerp(2.4, 2.5, t);
       }
 
-      camera.position.set(camX, camY, camZ);
+      // Pull camera back proportionally on portrait mobile screens so house + trees stay framed
+      const mobileDistScale = currentAspect < 1 ? Math.min(1.85, 1.05 / Math.max(currentAspect, 0.5)) : 1;
+      camera.position.set(camX * mobileDistScale, camY * (0.92 + mobileDistScale * 0.08), camZ * mobileDistScale);
       camera.lookAt(0, lookY, 0);
 
       // 4. Sun Arc & Day -> Golden Hour -> Night Atmosphere
