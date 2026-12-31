@@ -153,23 +153,23 @@ export const siteConfig = {
     bottomPrefix: 'WITH CR',
     bottomSuffix: 'FT',
     revealImage: '/assets/project-01.png',
-    revealImageAlt: 'Monumental geometric concrete architecture revealed through aperture',
+    revealImageAlt: 'Akhil Residence contemporary Kerala tropical-modern architecture revealed through aperture',
   },
 
   projects: [
     {
-      id: 'kottayil-residences',
-      name: 'KOTTAYIL RESIDENCES',
-      line1: 'KOTTAYIL',
-      line2: 'RESIDENCES',
+      id: 'akhil-residence',
+      name: 'AKHIL RESIDENCE',
+      line1: 'AKHIL',
+      line2: 'RESIDENCE',
       statValue: '4,800',
       statLabel: 'SQ.FT TURNKEY HOME',
       location: 'PALAKKAD, KERALA',
       status: 'ARCHITECTURE & INTERIORS',
       image: '/assets/project-01.png',
-      imageAlt: 'Kottayil Residences contemporary concrete facade geometry',
+      imageAlt: 'Akhil Residence contemporary Kerala tropical-modern home at dusk',
       architecturalNote:
-        'A sculptural tropical-modern residence balancing deep recessed balconies, passive monsoon shading, and seamless indoor-outdoor living.',
+        'A tropical-modern residence blending pitched clay-tile roofs, natural stone-clad columns, warm timber louvers, and a welcoming veranda bathed in evening light.',
       conceptualSpecs: [
         { label: 'SCOPE', value: 'DESIGN & BUILD' },
         { label: 'DISCIPLINE', value: 'ARCH + STRUCTURAL' },
