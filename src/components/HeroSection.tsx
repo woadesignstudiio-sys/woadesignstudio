@@ -51,16 +51,16 @@ export const HeroSection: React.FC = () => {
             </p>
           </div>
 
-          {/* Center Column: Staggered Oversized WOA STUDIO (centered on mobile, staggered on md+) */}
+          {/* Center Column: Centered Oversized WOA STUDIO */}
           <div
-            className="order-1 relative z-10 select-none text-center md:order-2 md:col-span-7 md:text-left will-change-transform"
+            className="order-1 relative z-10 select-none text-center md:order-2 md:col-span-7 will-change-transform"
             style={{ transform: `translate3d(0, -${titleOffset}px, 0)` }}
           >
             <h1 className="font-light tracking-[-0.04em] text-[#141414] leading-[0.86]">
               <span className="block text-[clamp(3.6rem,10.2vw,9.2rem)]">
                 {siteConfig.brand.shortLines[0]}
               </span>
-              <span className="block text-[clamp(3.6rem,10.2vw,9.2rem)] md:pl-[19%]">
+              <span className="block text-[clamp(3.6rem,10.2vw,9.2rem)]">
                 {siteConfig.brand.shortLines[1]}
               </span>
             </h1>
