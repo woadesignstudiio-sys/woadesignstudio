@@ -91,7 +91,7 @@ export const Preloader: React.FC = () => {
       {/* Bottom Bar */}
       <div className="flex items-end justify-between">
         <div className="font-mono-util text-[10px] uppercase text-[#6e6e73]">
-          {siteConfig.study.coordinates[0]} · {siteConfig.study.coordinates[1]} · PALAKKAD
+          {siteConfig.study.coordinates[0]} · {siteConfig.study.coordinates[1]}
         </div>
         <div className="tabular-nums text-3xl font-light leading-none tracking-[-0.03em] text-[#111111] sm:text-4xl">
           {String(pct).padStart(2, '0')}%

@@ -73,7 +73,7 @@ export const siteConfig = {
     tagline: 'DRIVEN BY PASSION, DESIGNED WITH ART & BUILT WITH CRAFT',
     founder: 'SHAFEEK JAMAL',
     copyright: '© 2026 WOA STUDIO ARCHITECTURES',
-    attribution: 'WORLD OF ARCHITECTURE · PALAKKAD',
+    attribution: 'WORLD OF ARCHITECTURE',
   },
 
   nav: [
@@ -86,7 +86,7 @@ export const siteConfig = {
   ] as NavItem[],
 
   hero: {
-    pill: 'WORLD OF ARCHITECTURE · PALAKKAD',
+    pill: 'WORLD OF ARCHITECTURE',
     intro:
       'DRIVEN BY PASSION, DESIGNED WITH ART & BUILT WITH CRAFT. COMPLETE ARCHITECTURAL, STRUCTURAL, INTERIOR FITOUT & TURNKEY CONSTRUCTION SOLUTIONS FROM CONCEPT TO COMPLETION.',
     metrics: [
@@ -477,7 +477,7 @@ export const siteConfig = {
   },
 
   reviews: {
-    eyebrow: 'GOOGLE BUSINESS PROFILE · PALAKKAD',
+    eyebrow: 'GOOGLE BUSINESS PROFILE',
     headingLines: ['VERIFIED ON', 'GOOGLE'] as const,
     subcopy:
       'EXPLORE CLIENT FEEDBACK, PROJECT PHOTOS, AND DIRECTIONS ON OUR OFFICIAL GOOGLE BUSINESS PROFILE—OR SHARE YOUR EXPERIENCE WITH WOA STUDIO.',
