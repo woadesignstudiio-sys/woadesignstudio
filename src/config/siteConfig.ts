@@ -112,20 +112,11 @@ export const siteConfig = {
       {
         id: 'design',
         title: 'DESIGN SERVICES',
-        description: 'ARCHITECTURE, INTERIOR, STRUCTURAL, MEPO, PRODUCT & FACADE DESIGNS',
+        description: 'ARCHITECTURE, INTERIOR, STRUCTURAL, MEP, PRODUCT & FACADE DESIGNS',
         details:
-          'Integrated architectural planning, structural engineering, MEPO coordination, bespoke product design, and expressive facade articulation tailored to site climate and client vision.',
+          'Integrated architectural planning, structural engineering, MEP coordination, bespoke product design, and expressive facade articulation tailored to site climate and client vision.',
         image: '/assets/hero-landscape.png',
         imageAlt: 'Contemporary architectural and facade design by WoA Studio',
-      },
-      {
-        id: 'construction',
-        title: 'CONSTRUCTION',
-        description: 'ALL KINDS OF CIVIL & STRUCTURAL CONTRACTING AND CONSTRUCTION WORKS',
-        details:
-          'End-to-end civil and structural contracting executed with strict quality benchmarks, vetted materials, and coordinated site engineering.',
-        image: '/assets/project-02.png',
-        imageAlt: 'Precision civil and structural construction facade',
       },
       {
         id: 'fitouts',
@@ -135,6 +126,15 @@ export const siteConfig = {
           'Turnkey interior execution for residences, retail showrooms, corporate offices, and bespoke interior decorations built for lasting craft.',
         image: '/assets/project-03.png',
         imageAlt: 'Warm residential and commercial interior fitout pavilion',
+      },
+      {
+        id: 'construction',
+        title: 'CONSTRUCTION',
+        description: 'ALL KINDS OF CIVIL & STRUCTURAL CONTRACTING AND CONSTRUCTION WORKS',
+        details:
+          'End-to-end civil and structural contracting executed with strict quality benchmarks, vetted materials, and coordinated site engineering.',
+        image: '/assets/project-02.png',
+        imageAlt: 'Precision civil and structural construction facade',
       },
       {
         id: 'management',
